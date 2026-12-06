@@ -1,0 +1,28 @@
+name: Build PS4 KBM Mapper
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: openorbis/toolchain:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile PRX Plugin and PKG
+        run: |
+          make all
+
+      - name: Upload PS4 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PS4-KBM-GTA5-v157
+          path: |
+            kbm_to_pad.prx
+            plugins.ini
